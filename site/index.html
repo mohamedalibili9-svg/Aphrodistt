@@ -42,7 +42,7 @@ nav a{text-decoration:none;font-weight:500}
 .brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;direction:ltr;font:400 34px/1 Sacramento,cursive}
 .word{height:46px;aspect-ratio:520/195;margin-top:6px}.mark{width:42px;aspect-ratio:655/710;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 nav .bag{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600}
-nav{transition:background .3s}nav.on{background:var(--bg)}
+nav{color:var(--ink);transition:background .3s,color .3s}nav .bag{transition:background .3s,color .3s}nav.on{background:var(--bg)}
 nav .bag,#langb{flex:none;white-space:nowrap}
 #langb{min-width:46px;min-height:44px;border:1.5px solid;border-radius:99px;background:none;font-weight:600}
 @media(max-width:720px){nav .lnk{display:none}nav{gap:10px}nav .bag{padding:0 15px}}
@@ -396,6 +396,9 @@ new IntersectionObserver(e=>{formNear=e[0].isIntersecting;showBar()}).observe($(
 const put=v=>{const n=Math.round(v*100)/100;[$('ct'),$('ct2'),$('ftot').lastChild].forEach(e=>money(e,n,1))};
 // The cart bar wears the colour of the flavour on screen
 const cartTint=()=>{const o=document.documentElement.style,H=scrollY<$('top').offsetHeight*.7,g=H?getComputedStyle(document.documentElement):pj.style;const b=g.getPropertyValue(H?'--bg':'--b').trim(),i=g.getPropertyValue(H?'--ink':'--i').trim();if(b&&o.getPropertyValue('--cb')!==b)o.setProperty('--cb',b);if(i&&o.getPropertyValue('--ci')!==i)o.setProperty('--ci',i)};
+// In the reserve section the top bar wears the colour of the jar being picked
+const navEl=document.querySelector('header nav'),headTint=()=>{const r=pj.getBoundingClientRect(),on=!pj.hidden&&r.top<innerHeight*.5&&$('reserve').getBoundingClientRect().bottom>HEAD,s=navEl.style;navEl.classList.toggle('pick',on);for(const[a,b]of[['--bg','--b'],['--ink','--i']]){const v=on?pj.style.getPropertyValue(b).trim():'';if(s.getPropertyValue(a)!==v)v?s.setProperty(a,v):s.removeProperty(a)}const m=document.querySelector('meta[name=theme-color]'),c=on&&pj.style.getPropertyValue('--b').trim();if(c)m.content=c;else if(headTint.was)tint();headTint.was=on};
+addEventListener('scroll',headTint,{passive:true});new MutationObserver(headTint).observe(pj,{attributes:true,attributeFilter:['style','hidden']});
 addEventListener('scroll',cartTint,{passive:true});setInterval(()=>{if(!cbar.hidden)cartTint()},350);
 function rows(){const L=[...kinds.filter(k=>S.jars.includes(k)).map(k=>({k,a:S.jars,c:cnt(S.jars,k),n:fl(k),s:soon(k)?X.cs2:'',p:PR[k],i:`img/${soon(k)?F[k].img:"jar"}.webp`,cl:soon(k)?'r':''})),...BITE.filter(n=>S.love.includes(n)).map(n=>({k:n,a:S.love,c:cnt(S.love,n),n:X.bite[BITE.indexOf(n)],s:X.one[kindOf(n)],p:tp(n),i:`img/f-${n}.webp`,cl:'t'}))],ul=$('clist'),w=wish();
  const at=document.activeElement?.dataset?.r;ul.replaceChildren(...L.map(o=>{const li=document.createElement('li');li.className=o.cl;li.innerHTML=`<span class="ci"><img src="${o.i}" alt=""></span><div><b></b><small></small></div><span class="pr"></span><div class="step"><button type="button">&minus;</button><output>${o.c}</output><button type="button">+</button></div>`;
